@@ -348,11 +348,17 @@ int uc_update(const data_set_t *ds, const value_list_t *vl) {
   assert(ce->values_num == ds->ds_num);
 
   if (ce->last_time >= vl->time) {
+    plugin_ctx_t ctx = plugin_get_ctx();
+
     pthread_mutex_unlock(&cache_lock);
     NOTICE("uc_update: Value too old: name = %s; value time = %.3f; "
-           "last cache update = %.3f;",
+           "last cache update = %.3f; read plugin = %s; host = %s; "
+           "plugin = %s; plugin_instance = %s; type = %s; "
+           "type_instance = %s;",
            name, CDTIME_T_TO_DOUBLE(vl->time),
-           CDTIME_T_TO_DOUBLE(ce->last_time));
+           CDTIME_T_TO_DOUBLE(ce->last_time),
+           (ctx.name != NULL) ? ctx.name : "(unset)", vl->host, vl->plugin,
+           vl->plugin_instance, vl->type, vl->type_instance);
     return -1;
   }
 

@@ -181,11 +181,11 @@ static uint64_t raw_value(const SkSmartAttributeParsedData *a) {
 static const char* get_attribute_name(const SkSmartAttributeParsedData *a) {
   static char buf[64];
   if (!strncmp(a->name, "attribute-", 10)) {
-    return a->name;
+    ssnprintf(buf, sizeof(buf), "%03u-unknown-attribute", a->id);
   } else {
-    ssnprintf(buf, sizeof(buf), "%u-%s", a->id, a->name);
-    return buf;
+    ssnprintf(buf, sizeof(buf), "%03u-%s", a->id, a->name);
   }
+  return buf;
 }
 
 static void handle_attribute(SkDisk *d, const SkSmartAttributeParsedData *a,

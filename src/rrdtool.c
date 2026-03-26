@@ -640,9 +640,10 @@ static int rrd_cache_insert(const char *filename, const char *value,
   assert(value_time > 0); /* plugin_dispatch() ensures this. */
   if (rc->last_value >= value_time) {
     pthread_mutex_unlock(&cache_lock);
-    DEBUG("rrdtool plugin: (rc->last_value = %" PRIu64 ") "
-          ">= (value_time = %" PRIu64 ")",
-          rc->last_value, value_time);
+    WARNING("rrdtool plugin: refusing to cache update for %s because "
+            "last_value (%" PRIu64 ") >= value_time (%" PRIu64 "); "
+            "incoming value = %s",
+            filename, rc->last_value, value_time, value);
     return -1;
   }
 
